@@ -1,23 +1,366 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School 21 Piscine Selection</title>
-  <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 50px auto; padding: 0 20px; line-height: 1.6; }
-    a { display: block; margin: 10px 0; font-size: 18px; }
-  </style>
-</head>
-<body>
-  <h1>Select Language / Выберите язык</h1>
-  
-  <h2>Web Pages / Веб-страницы</h2>
-  <a href="page-en.html">English Version (HTML)</a>
-  <a href="page-ru.html">Русская версия (HTML)</a>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080f1e">
+<title>School 21 | Piscine Selection Analysis</title>
 
-  <h2>PDF Documents / PDF-документы</h2>
-  <a href="Piscine-selection.pdf">English PDF</a>
-  <a href="School_21_Piscine_Selection_RU.pdf">Русский PDF</a>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080f1e;
+    --card: #111d31;
+    --cyan: #00d4ff;
+    --purple: #a78bfa;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: rgba(148,163,184,0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(0,212,255,.12), transparent 40%),
+        radial-gradient(ellipse at 90% 90%, rgba(167,139,250,.10), transparent 40%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 18px;
+}
+
+.container {
+    width: 100%;
+    max-width: 760px;
+}
+
+/* Header */
+
+.header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.logo {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #00d4ff, #6366f1);
+    color: #07111f;
+    font-size: 25px;
+    font-weight: 800;
+    box-shadow: 0 8px 35px rgba(0,212,255,.2);
+}
+
+.tag {
+    display: inline-block;
+    color: var(--cyan);
+    background: rgba(0,212,255,.08);
+    border: 1px solid rgba(0,212,255,.2);
+    padding: 6px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(29px, 6vw, 43px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #00d4ff, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 480px;
+    margin: auto;
+}
+
+/* Main panel */
+
+.panel {
+    background: rgba(17,29,49,.85);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.25);
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,212,255,.1);
+    font-size: 18px;
+}
+
+.section-title h2 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Links */
+
+.links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,.025);
+    color: var(--text);
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.link-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cyan);
+    background: rgba(0,212,255,.06);
+    box-shadow: 0 8px 25px rgba(0,212,255,.08);
+}
+
+.link-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    background: rgba(0,212,255,.1);
+}
+
+.pdf .link-icon {
+    background: rgba(167,139,250,.12);
+}
+
+.link-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.link-info strong {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.link-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.arrow {
+    color: var(--muted);
+    font-size: 19px;
+    transition: .2s;
+}
+
+.link-card:hover .arrow {
+    color: var(--cyan);
+    transform: translateX(4px);
+}
+
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+}
+
+/* Footer */
+
+.footer {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.footer strong {
+    color: var(--text);
+}
+
+.footer .credit {
+    margin-top: 8px;
+    color: #64748b;
+}
+
+/* Responsive */
+
+@media (max-width: 520px) {
+    .panel {
+        padding: 20px 16px;
+    }
+
+    .links {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        letter-spacing: -1px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="header">
+        <div class="logo">21</div>
+
+        <div class="tag">DATA SCIENCE · RESEARCH</div>
+
+        <h1>School 21 <span>Piscine</span></h1>
+
+        <p class="subtitle">
+            Selection Analysis & Research<br>
+            Анализ и исследование результатов отбора
+        </p>
+    </header>
+
+    <section class="panel">
+
+        <!-- HTML VERSIONS -->
+
+        <div class="section-title">
+            <div class="section-icon">🌐</div>
+            <div>
+                <h2>Web Reports / Веб-отчёты</h2>
+                <p>Explore the analysis online</p>
+            </div>
+        </div>
+
+        <div class="links">
+
+            <a href="page-en.html" class="link-card">
+                <div class="link-icon">🇬🇧</div>
+                <div class="link-info">
+                    <strong>English Version</strong>
+                    <small>Full analysis in English</small>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="page-ru.html" class="link-card">
+                <div class="link-icon">🇷🇺</div>
+                <div class="link-info">
+                    <strong>Русская версия</strong>
+                    <small>Полный анализ на русском</small>
+                </div>
+                <span class="arrow">→</span>
+            </a>
+
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- PDF VERSIONS -->
+
+        <div class="section-title">
+            <div class="section-icon">📄</div>
+            <div>
+                <h2>PDF Reports / PDF-отчёты</h2>
+                <p>Download the research documents</p>
+            </div>
+        </div>
+
+        <div class="links">
+
+            <a href="Piscine-selection.pdf"
+               class="link-card pdf"
+               target="_blank">
+                <div class="link-icon">🇬🇧</div>
+                <div class="link-info">
+                    <strong>English PDF</strong>
+                    <small>Download / View report</small>
+                </div>
+                <span class="arrow">↓</span>
+            </a>
+
+            <a href="School_21_Piscine_Selection_RU.pdf"
+               class="link-card pdf"
+               target="_blank">
+                <div class="link-icon">🇷🇺</div>
+                <div class="link-info">
+                    <strong>Русский PDF</strong>
+                    <small>Скачать / Открыть отчёт</small>
+                </div>
+                <span class="arrow">↓</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer class="footer">
+        <p><strong>School 21 Piscine Selection Research</strong></p>
+        <p>Data-driven analysis of student selection patterns</p>
+        <p class="credit">Independent research project · 2026</p>
+    </footer>
+
+</main>
+
 </body>
 </html>
