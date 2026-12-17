@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Исследование отбора на «Бассейн» (Piscine) в Школе 21</title>
+<style>
+  :root {
+    --primary: #1b365d;
+    --secondary: #2b547e;
+    --accent: #00a896;
+    --bg: #f4f7f9;
+    --card-bg: #ffffff;
+    --text: #222831;
+    --muted: #5c6773;
+    --border: #dce3ea;
+    --highlight-bg: #eef7f6;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    padding: 36px 44px;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+  header {
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+  h1 {
+    color: var(--primary);
+    font-size: 2rem;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 14px;
+  }
+  .files-note {
+    background: var(--bg);
+    border-left: 4px solid var(--secondary);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    border-radius: 0 6px 6px 0;
+  }
+  .files-note p {
+    margin-bottom: 4px;
+  }
+  .files-note p:last-child {
+    margin-bottom: 0;
+  }
+  nav.toc {
+    background: #f9fbfc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin-bottom: 32px;
+  }
+  nav.toc h2 {
+    font-size: 1.1rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    border: none;
+    padding: 0;
+  }
+  nav.toc ul {
+    columns: 2;
+    list-style-position: inside;
+    color: var(--secondary);
+  }
+  nav.toc li {
+    margin-bottom: 6px;
+  }
+  nav.toc a {
+    color: var(--secondary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  nav.toc a:hover {
+    text-decoration: underline;
+    color: var(--accent);
+  }
+  section {
+    margin-bottom: 36px;
+  }
+  h2 {
+    color: var(--primary);
+    font-size: 1.45rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  h3 {
+    color: var(--secondary);
+    font-size: 1.15rem;
+    margin: 20px 0 10px;
+  }
+  p {
+    margin-bottom: 14px;
+  }
+  .callout {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 0 6px 6px 0;
+    margin: 16px 0;
+  }
+  .callout strong {
+    color: var(--primary);
+  }
+  ul.rule-list {
+    margin: 12px 0 18px 22px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  ul.rule-list li {
+    margin-bottom: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 20px;
+    font-size: 0.95rem;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  th {
+    background-color: var(--primary);
+    color: #ffffff;
+    font-weight: 600;
+  }
+  tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  tr:hover {
+    background-color: #eef3f8;
+  }
+  .badge-pass {
+    display: inline-block;
+    background: #d4edda;
+    color: #155724;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .badge-fail {
+    display: inline-block;
+    background: #f8d7da;
+    color: #721c24;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .badge-crit {
+    display: inline-block;
+    background: #ffeeba;
+    color: #856404;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+  .note {
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  details {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 14px 0;
+    background: #fafbfc;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--secondary);
+  }
+  footer {
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+    margin-top: 32px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  @media (max-width: 700px) {
+    .container {
+      padding: 20px;
+    }
+    nav.toc ul {
+      columns: 1;
+    }
+    table {
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Исследование отбора на «Бассейн» (Piscine) в Школе 21</h1>
+    <p class="subtitle">Исследование охватывает поиск пороговых значений, исчерпывающий поиск правил, анализ отдельных проектов, машинное обучение с перекрёстной проверкой, скорректированную логистическую регрессию и объяснения SHAP.</p>
+    <div class="files-note">
+      <p><strong>Piscine.html</strong> — полный отчёт об исследовании с визуализациями, раскрываемыми статистическими таблицами и профилями выдающихся студентов. Открывается в браузере.</p>
+      <p><strong>Piscine-analysis.zip</strong> — статистические таблицы, прогнозы моделей и воспроизводимые скрипты на Python.</p>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <h2>Содержание</h2>
+    <ul>
+      <li><a href="#sec1">1. Итоговое заключение</a></li>
+      <li><a href="#sec2">2. Валидация набора данных</a></li>
+      <li><a href="#sec3">3. Прошедшие и не прошедшие отбор</a></li>
+      <li><a href="#sec4">4. Потенциальные скрытые пороги</a></li>
+      <li><a href="#sec5">5. Наиболее интересная комбинация правил</a></li>
+      <li><a href="#sec6">6. Нужно ли сдавать экзамены?</a></li>
+      <li><a href="#sec7">7. Почему одного XP недостаточно</a></li>
+      <li><a href="#sec8">8. Результаты машинного обучения</a></li>
+      <li><a href="#sec9">9. Выводы по отдельным проектам</a></li>
+      <li><a href="#sec10">10. Рекомендуемая стратегия студента</a></li>
+    </ul>
+  </nav>
+
+  <section id="sec1">
+    <h2>1. Итоговое заключение</h2>
+    <p>Полученные данные свидетельствуют о том, что отбор в Школу 21 сочетает участие во взаимных проверках (пир-ревью), успеваемость по проектам и результаты экзаменов.</p>
+    <div class="callout">
+      <strong>Ключевой вывод:</strong> Выполнение не менее 15 пир-ревью является наиболее вероятным кандидатом на обязательное требование. Очки опыта (XP) обладают высокой прогностической силой, но сами по себе не объясняют прохождение отбора.
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Фактор</th>
+          <th>Вердикт исследования</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Пир-ревью (взаимные проверки)</td><td>Сильный кандидат на обязательное квалификационное требование</td></tr>
+        <tr><td>Средний балл по проектам</td><td>Самый сильный индивидуальный числовой предиктор</td></tr>
+        <tr><td>Оценка за Экзамен 1</td><td>Сильный независимый вклад</td></tr>
+        <tr><td>Оценка за Экзамен 2</td><td>Сильный независимый вклад</td></tr>
+        <tr><td>Общий XP</td><td>Сильный предиктор с ограниченной дополнительной информацией</td></tr>
+        <tr><td>Сданные проекты</td><td>Важный фактор, существенно пересекается со средним баллом по проектам</td></tr>
+        <tr><td>Обратная связь (Feedback)</td><td>Слабое независимое подтверждение</td></tr>
+        <tr><td>Время в системе (Logtime)</td><td>Полезный индикатор активности, ограниченное независимое влияние</td></tr>
+        <tr><td>PRP (Peer Review Points)</td><td>Ограниченная дополнительная прогностическая ценность</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Эти закономерности выявлены на основе данных одного потока («бассейна»). Официальный алгоритм отбора остаётся неизвестным.</p>
+  </section>
+
+  <section id="sec2">
+    <h2>2. Валидация набора данных</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Параметр</th>
+          <th>Результат</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Исходное количество строк</td><td>296</td></tr>
+        <tr><td>Столбцы</td><td>69</td></tr>
+        <tr><td>Полностью пустые строки</td><td>3</td></tr>
+        <tr><td>Уникальные студенты</td><td>293</td></tr>
+        <tr><td>Отсутствующие метки отбора</td><td>1</td></tr>
+        <tr><td>Дублирующиеся никнеймы</td><td>0</td></tr>
+        <tr><td>Проанализировано студентов</td><td>292</td></tr>
+        <tr><td>Прошли отбор</td><td>74</td></tr>
+        <tr><td>Не прошли отбор (отклонены)</td><td>218</td></tr>
+        <tr><td>Процент прошедших отбор</td><td>25,34%</td></tr>
+      </tbody>
+    </table>
+    <p>Из числа не прошедших отбор студентов 134 имели нулевой XP. Их включение в выборку делает некоторые предикторы искусственно сверхмощными. Дополнительный анализ был сосредоточен на студентах с положительным XP и на тех, кто выполнил не менее 15 проверок.</p>
+  </section>
+
+  <section id="sec3">
+    <h2>3. Сравнение прошедших и не прошедших отбор студентов</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Показатель</th>
+          <th>Среднее (прошедшие)</th>
+          <th>Среднее (не прошедшие)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Общий XP</td><td>908,03</td><td>221,83</td></tr>
+        <tr><td>Уровень (Level)</td><td>2,12</td><td>0,40</td></tr>
+        <tr><td>Процент уровня</td><td>55,61%</td><td>18,30%</td></tr>
+        <tr><td>Пир-ревью</td><td>20,07</td><td>5,00</td></tr>
+        <tr><td>Сданные проекты</td><td>8,39</td><td>2,05</td></tr>
+        <tr><td>Проваленные проекты</td><td>1,49</td><td>7,91</td></tr>
+        <tr><td>XP за проекты</td><td>852,08</td><td>221,73</td></tr>
+        <tr><td>Средний балл по проектам</td><td>88,67%</td><td>21,22%</td></tr>
+        <tr><td>Экзамен 1</td><td>65,88%</td><td>16,53%</td></tr>
+        <tr><td>Экзамен 2</td><td>63,22%</td><td>13,26%</td></tr>
+        <tr><td>Обратная связь — заинтересованность</td><td>3,98</td><td>1,51</td></tr>
+        <tr><td>Обратная связь — пунктуальность</td><td>3,99</td><td>1,52</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Полный отчёт содержит медианы, стандартные отклонения, квартили, размеры эффектов, количество пропусков, корреляции, взаимную информацию и скорректированные тесты значимости.</p>
+  </section>
+
+  <section id="sec4">
+    <h2>4. Потенциальные скрытые пороги отбора</h2>
+    <p>Следующие условия выполнялись для каждого прошедшего отбор студента, по которому имелись данные:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Условие</th>
+          <th>Прошедшие, выполнившие условие</th>
+          <th>Не прошедшие, выполнившие условие</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Пир-ревью &ge; 15</td><td>74/74</td><td>34</td></tr>
+        <tr><td>Общий XP &ge; 556</td><td>74/74</td><td>46</td></tr>
+        <tr><td>Уровень &ge; 1</td><td>74/74</td><td>51</td></tr>
+        <tr><td>Средний балл по проектам &ge; 58,9%</td><td>74/74</td><td>—</td></tr>
+        <tr><td>Проваленные проекты &le; 4</td><td>74/74</td><td>—</td></tr>
+        <tr><td>Проект D8 успешно сдан</td><td>73/73 (из зафиксированных)</td><td>71</td></tr>
+      </tbody>
+    </table>
+    <p class="note">У одного прошедшего отбор студента отсутствовали все данные по отдельным проектам и экзаменам.</p>
+
+    <h3>Главное пороговое открытие — 15 пир-ревью</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Количество пир-ревью</th>
+          <th>Прошли отбор</th>
+          <th>Всего студентов</th>
+          <th>Процент прохождения</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0–12</td><td>0</td><td>174</td><td>0%</td></tr>
+        <tr><td>13–14</td><td>0</td><td>10</td><td>0%</td></tr>
+        <tr><td>15–16</td><td>10</td><td>19</td><td>52,6%</td></tr>
+        <tr><td>17–19</td><td>20</td><td>31</td><td>64,5%</td></tr>
+        <tr><td>20–22</td><td>30</td><td>39</td><td>76,9%</td></tr>
+        <tr><td>23+</td><td>14</td><td>19</td><td>73,7%</td></tr>
+      </tbody>
+    </table>
+    <p>Никто из участников, выполнивших менее 15 проверок, не прошёл отбор. После отметки примерно в 20 проверок наблюдаемый процент отбора стабильно не растёт.</p>
+    <p>Это указывает на возможное базовое требование к участию в проверках, за которым следует оценка академической успеваемости. Набор данных не позволяет установить точный официальный порог.</p>
+  </section>
+
+  <section id="sec5">
+    <h2>5. Наиболее интересная обнаруженная комбинация правил</h2>
+    <p>Среди 751 648 проверенных вариантов правил наивысший показатель F1 при подгонке дало сочетание всех трёх условий ниже:</p>
+    <ul class="rule-list">
+      <li>Средний балл по проектам &ge; 70,9%</li>
+      <li>Пир-ревью &ge; 15</li>
+      <li>Процент за Экзамен 1 + процент за Экзамен 2 &ge; 60</li>
+    </ul>
+
+    <details open>
+      <summary>Матрица ошибок (Confusion matrix) и метрики качества</summary>
+      <table>
+        <thead>
+          <tr>
+            <th>Прогноз</th>
+            <th>Фактически прошли</th>
+            <th>Фактически не прошли</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Прогноз: прошёл</td><td>68</td><td>9</td></tr>
+          <tr><td>Прогноз: не прошёл</td><td>6</td><td>209</td></tr>
+        </tbody>
+      </table>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Метрика</th>
+            <th>Результат</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Общая точность (Accuracy)</td><td>94,86%</td></tr>
+          <tr><td>Точность положительного прогноза (Precision)</td><td>88,31%</td></tr>
+          <tr><td>Полнота (Recall)</td><td>91,89%</td></tr>
+          <tr><td>Специфичность (Specificity)</td><td>95,87%</td></tr>
+          <tr><td>F1-мера (F1-score)</td><td>90,07%</td></tr>
+        </tbody>
+      </table>
+    </details>
+    <p>При повторении процесса поиска правил внутри перекрёстной проверки F1-мера снизилась до 84,81%. Эта разница показывает, почему важно учитывать переобучение.</p>
+
+    <h3>Ещё одна сильная комбинация</h3>
+    <div class="callout">
+      <strong>Правило:</strong> Не менее семи сданных проектов и не менее 67% хотя бы на одном из экзаменов.
+    </div>
+    <p>Все 43 студента, удовлетворявшие этому правилу, прошли отбор. Отказов не было, что дало наблюдаемую точность (Precision) 100%. Однако это правило упустило 31 прошедшего студента. Оно оказалось достаточным в данном наборе данных, но не даёт гарантии отбора в будущем.</p>
+  </section>
+
+  <section id="sec6">
+    <h2>6. Нужно ли обязательно сдавать экзамены?</h2>
+    <p><strong>Нет.</strong> В этом потоке 29 прошедших отбор студентов провалили оба экзамена.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Экзамен 1</th>
+          <th>Экзамен 2</th>
+          <th>Прошли отбор</th>
+          <th>Не прошли</th>
+          <th>Процент прохождения</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge-fail">Не сдан</span></td><td><span class="badge-fail">Не сдан</span></td><td>29</td><td>205</td><td>12,4%</td></tr>
+        <tr><td><span class="badge-pass">Сдан</span></td><td><span class="badge-fail">Не сдан</span></td><td>13</td><td>6</td><td>68,4%</td></tr>
+        <tr><td><span class="badge-fail">Не сдан</span></td><td><span class="badge-pass">Сдан</span></td><td>5</td><td>1</td><td>83,3%</td></tr>
+        <tr><td><span class="badge-pass">Сдан</span></td><td><span class="badge-pass">Сдан</span></td><td>26</td><td>5</td><td>83,9%</td></tr>
+      </tbody>
+    </table>
+
+    <p>Ограничение анализа студентами с не менее чем 15 пир-ревью выявляет особенно полезную закономерность среди тех, у кого доступны результаты обоих экзаменов:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Результаты экзаменов</th>
+          <th>Прошли отбор</th>
+          <th>Всего студентов</th>
+          <th>Процент прохождения</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Сдан хотя бы один экзамен</td><td>44</td><td>45</td><td><strong>97,78%</strong></td></tr>
+        <tr><td>Провалены оба экзамена</td><td>29</td><td>62</td><td>46,77%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sec7">
+    <h2>7. Почему одного XP недостаточно</h2>
+    <p>Эти студенты набрали одинаковый XP внутри каждой пары, но получили противоположные решения по отбору:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Никнейм</th>
+          <th>XP</th>
+          <th>Проверки</th>
+          <th>Сдано проектов</th>
+          <th>Экзамен 1</th>
+          <th>Экзамен 2</th>
+          <th>Итог</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>ashleeof</td><td>1028</td><td>20</td><td>9</td><td>78%</td><td>79%</td><td><span class="badge-pass">Прошёл</span></td></tr>
+        <tr><td>sheilaer</td><td>1028</td><td>25</td><td>10</td><td>46%</td><td>0%</td><td><span class="badge-fail">Не прошёл</span></td></tr>
+        <tr><td>spotsher</td><td>933</td><td>21</td><td>8</td><td>92%</td><td>84%</td><td><span class="badge-pass">Прошёл</span></td></tr>
+        <tr><td>pamelaki</td><td>933</td><td>22</td><td>9</td><td>29%</td><td>21%</td><td><span class="badge-fail">Не прошёл</span></td></tr>
+        <tr><td>gerardja</td><td>887</td><td>19</td><td>7</td><td>74%</td><td>76%</td><td><span class="badge-pass">Прошёл</span></td></tr>
+        <tr><td>sixtadel</td><td>887</td><td>22</td><td>9</td><td>61%</td><td>61%</td><td><span class="badge-fail">Не прошёл</span></td></tr>
+      </tbody>
+    </table>
+    <p>Во всех трёх парах не прошедший отбор студент выполнил больше проектов и провёл больше пир-ревью. Прошедший студент показал более высокие результаты на экзаменах.</p>
+    <p>Эти сравнения подтверждают вывод о том, что результаты экзаменов дают важную информацию сверх набранного XP и количества выполненных проектов.</p>
+  </section>
+
+  <section id="sec8">
+    <h2>8. Результаты машинного обучения</h2>
+    <p>Следующие результаты получены с использованием внефолдовых прогнозов (out-of-fold) при многократной стратифицированной перекрёстной проверке:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Модель</th>
+          <th>ROC-AUC</th>
+          <th>PR-AUC</th>
+          <th>Precision</th>
+          <th>Recall</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Только XP</td><td>0,947</td><td>0,836</td><td>75,0%</td><td>81,1%</td></tr>
+        <tr><td>Логистическая регрессия</td><td>0,969</td><td>0,904</td><td>84,4%</td><td>87,8%</td></tr>
+        <tr><td>Дерево решений</td><td>0,953</td><td>0,880</td><td>79,2%</td><td>82,4%</td></tr>
+        <tr><td>Случайный лес (Random forest)</td><td>0,975</td><td>0,911</td><td>85,7%</td><td>89,2%</td></tr>
+        <tr><td>Градиентный бустинг</td><td>0,974</td><td>0,915</td><td>84,4%</td><td>87,8%</td></tr>
+        <tr><td><strong>Экспериментальная модель с порогом проверок</strong></td><td><strong>0,982</strong></td><td><strong>0,939</strong></td><td><strong>85,9%</strong></td><td><strong>90,5%</strong></td></tr>
+      </tbody>
+    </table>
+    <p>Экспериментальная модель объединяет минимальный порог проверок, выявленный на обучающих данных, со средним баллом по проектам и оценками за экзамены.</p>
+    <p class="note">Модель Explainable Boosting Machine была недоступна. Остальные модели и точные интервенционные расчёты SHAP были реализованы с помощью библиотеки NumPy.</p>
+
+    <h3>Независимое влияние факторов среди студентов с &ge; 15 проверками</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Конфигурация модели</th>
+          <th>ROC-AUC</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Только XP</td><td>0,724</td></tr>
+        <tr><td>Только пир-ревью</td><td>0,566</td></tr>
+        <tr><td>Полная фиксированная логистическая модель</td><td>0,879</td></tr>
+        <tr><td>Без учёта XP</td><td>0,882</td></tr>
+        <tr><td>Без учёта оценок за экзамены</td><td>0,731</td></tr>
+      </tbody>
+    </table>
+    <p>Исключение XP почти не меняет качество прогноза. Исключение оценок за экзамены существенно его снижает. Экзамены приобретают особую важность после того, как студент продемонстрировал достаточную активность в проверках.</p>
+  </section>
+
+  <section id="sec9">
+    <h2>9. Выводы по отдельным проектам</h2>
+    <p>После корректировки на общую успеваемость по проектам, пир-ревью и результаты экзаменов два индикатора сдачи отдельных проектов сохранили статистическую значимость после поправки на множественное тестирование:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Проект</th>
+          <th>Скорректированное отношение шансов</th>
+          <th>Скорректированное p-значение</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>D1_Terminal</td><td>11,86</td><td>0,026</td></tr>
+        <tr><td>D5E1_Start</td><td>7,74</td><td>0,026</td></tr>
+        <tr><td>D2_Errorflow</td><td>4,49</td><td>0,052</td></tr>
+      </tbody>
+    </table>
+    <p>Проект <strong>D8_MCPcore</strong> также заслуживает внимания, поскольку его сдал каждый прошедший отбор студент, по которому имелись данные о проектах.</p>
+    <p>Однако ни один отдельный проект не сохранил статистически значимого независимого влияния после ограничения выборки студентами с не менее чем 15 проверками и поправки на множественное тестирование.</p>
+  </section>
+
+  <section id="sec10">
+    <h2>10. Рекомендуемая стратегия для студента «Бассейна»</h2>
+    <p>На основе наблюдаемых данных рекомендуется ориентироваться на следующие целевые показатели:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Фактор</th>
+          <th>Рекомендуемая цель</th>
+          <th>Приоритет</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Пир-ревью</td><td>18–22</td><td><span class="badge-crit">Критически высокий</span></td></tr>
+        <tr><td>Сданные проекты</td><td>8–10</td><td><span class="badge-crit">Критически высокий</span></td></tr>
+        <tr><td>Средний балл по проектам</td><td>85–100%</td><td><span class="badge-crit">Критически высокий</span></td></tr>
+        <tr><td>Экзамен 1</td><td>&ge; 70%</td><td><span class="badge-crit">Критически высокий</span></td></tr>
+        <tr><td>Экзамен 2</td><td>&ge; 70%</td><td><span class="badge-crit">Критически высокий</span></td></tr>
+        <tr><td>Общий XP</td><td>900+</td><td>Высокий</td></tr>
+        <tr><td>Проваленные проекты</td><td>&le; 2</td><td>Высокий</td></tr>
+        <tr><td>Обратная связь (Feedback)</td><td>3,9–4,0</td><td>Поддерживать</td></tr>
+        <tr><td>D8_MCPcore</td><td>Сдать</td><td>Высокий</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Эти стратегические ориентиры обеспечивают запас прочности выше наблюдаемых минимальных порогов. Школа 21 не подтверждала их в качестве официальных требований для поступления.</p>
+
+    <div class="callout">
+      <strong>Практическая рекомендация:</strong> Сделайте приоритетом подготовку к экзаменам после того, как обеспечите достаточное количество выполненных проектов и пир-ревью. Данные показывают, что жертвовать подготовкой к экзаменам просто ради накопления дополнительного XP может быть невыгодным компромиссом.
+    </div>
+  </section>
+
+  <footer>
+    Исследование отбора на «Бассейн» в Школе 21 • Перевод на русский язык
+  </footer>
+</div>
+</body>
+</html>
